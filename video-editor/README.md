@@ -14,20 +14,29 @@ covers them full-screen. The final video is wrapped in a forest-green frame.
 - Your slides as a folder of images (PNG or JPG), named so that they sort in
   presentation order — e.g. `01.png`, `02.png`, ... or `slide-01.png`, ...
 
-### Turning a PDF deck into slide images
+### Slide images
 
-If you have the deck as a PDF, export it once with `pdftoppm`
-(comes with `poppler-utils`):
+Pre-rendered slides for the *AI Consultants* deck are already in `slides/`
+(generated from `194672ed-7N_AI_Consultants_1.pptx` via `render_slides.py`).
+They're clean text-only reconstructions, not pixel-perfect copies of the
+original design.
+
+For pixel-accurate slides matching your deck:
+
+```bash
+# requires libreoffice + poppler-utils locally
+./pptx_to_slides.sh ~/Downloads/194672ed-7N_AI_Consultants_1.pptx slides/
+```
+
+(LibreOffice doesn't run in the cloud sandbox where these files were
+committed, which is why the fallback renderer was used.)
+
+If you have any other deck as a PDF:
 
 ```bash
 mkdir slides
 pdftoppm -png -r 150 deck.pdf slides/slide
 ```
-
-That produces `slides/slide-1.png`, `slides/slide-2.png`, etc.
-
-If you have a `.pptx` or `.key`, export to PDF first
-(Keynote / PowerPoint → File → Export As → PDF), then run the command above.
 
 ## Install
 
